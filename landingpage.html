@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sorsogon State University - Campus Schedule Event Tracker"
+    />
+    <title>SSU Campus Schedule Event Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span class="logo-text">🎓 SSU</span>
+          <span class="logo-subtitle">Campus Tracker</span>
+        </div>
+        <div class="nav-links">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#features" class="nav-link">Features</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Campus Schedule Event Tracker</h1>
+        <p class="hero-subtitle">Sorsogon State University</p>
+        <p class="hero-description">
+          Manage your academic schedule and stay updated with campus events
+        </p>
+      </div>
+    </section>
+
+    <!-- Login Selection Section -->
+    <section class="login-section">
+      <div class="login-container">
+        <h2 class="section-title">Get Started</h2>
+        <p class="section-description">
+          Select your role to access the Campus Schedule Event Tracker
+        </p>
+
+        <div class="cards-grid">
+          <!-- Admin Card -->
+          <div class="auth-card admin-card" onclick="openAuthModal('admin')">
+            <div class="card-icon">👨‍💼</div>
+            <h3 class="card-title">Admin Login</h3>
+            <p class="card-description">
+              Access administrative features including:
+            </p>
+            <ul class="card-features">
+              <li>✓ Create and manage events</li>
+              <li>✓ Manage user accounts</li>
+              <li>✓ View analytics & reports</li>
+              <li>✓ System settings</li>
+            </ul>
+            <button class="card-button admin-button">Login as Admin</button>
+          </div>
+
+          <!-- Student Card -->
+          <div
+            class="auth-card student-card"
+            onclick="openAuthModal('student')"
+          >
+            <div class="card-icon">👨‍🎓</div>
+            <h3 class="card-title">Student Access</h3>
+            <p class="card-description">Access student features including:</p>
+            <ul class="card-features">
+              <li>✓ View class schedule</li>
+              <li>✓ Browse campus events</li>
+              <li>✓ Get notifications</li>
+              <li>✓ Download calendar</li>
+            </ul>
+            <button class="card-button student-button">Login / Register</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+
+        <div class="modal-header">
+          <h2 id="modalTitle">Login</h2>
+        </div>
+
+        <!-- Student Tabs -->
+        <div id="studentTabs" class="tabs" style="display: none">
+          <button class="tab-button active" onclick="switchTab('login')">
+            Login
+          </button>
+          <button class="tab-button" onclick="switchTab('register')">
+            Register
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="form-group" onsubmit="handleLogin(event)">
+          <div class="form-field">
+            <label for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <button type="submit" class="submit-btn">Login</button>
+        </form>
+
+        <!-- Register Form -->
+        <form
+          id="registerForm"
+          class="form-group"
+          style="display: none"
+          onsubmit="handleRegister(event)"
+        >
+          <div class="form-field">
+            <label for="registerName">Full Name</label>
+            <input
+              type="text"
+              id="registerName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="registerEmail">Email Address</label>
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="your.name@edu.ph"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="registerPassword">Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="Min. 6 characters"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="registerConfirm">Confirm Password</label>
+            <input
+              type="password"
+              id="registerConfirm"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+          <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="notification-modal">
+      <div id="notificationContent" class="notification-content">
+        <div id="notificationIcon" class="notification-icon">✓</div>
+        <h3 id="notificationTitle">Success</h3>
+        <p id="notificationMessage">Operation completed successfully</p>
+        <button class="notification-btn" onclick="closeNotification()">
+          OK
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 Sorsogon State University. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
